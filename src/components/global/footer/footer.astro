@@ -3,7 +3,9 @@
  * Pie de página corporativo compartido en todas las páginas.
  * Incluye enlace de contacto por WhatsApp gestionado independientemente desde footer.ts.
  */
+import { Image } from 'astro:assets';
 import './footer.css';
+import logoBizflow from '../../../assets/images/logo_bizflow.png';
 ---
 
 <footer class="site-footer">
@@ -47,6 +49,26 @@ import './footer.css';
     <div class="site-container site-footer__bottom-inner">
       <span>© 2026 Argos Ingeniería y Construcción S.A. de C.V. Todos los derechos reservados.</span>
       <span>ISO 9001 · BIM Nivel 3</span>
+    </div>
+  </div>
+
+  <div class="site-footer__bizflow">
+    <div class="site-container site-footer__bizflow-inner">
+      <Image
+        src={logoBizflow}
+        alt="BizFlow"
+        width={324}
+        height={108}
+        format="webp"
+        loading="lazy"
+        class="site-footer__bizflow-logo"
+      />
+      <p class="site-footer__bizflow-text">
+        ¿Quieres una web como esta?{' '}
+        <a href="#" data-whatsapp-id="contactoBizFlow" class="site-footer__bizflow-link">
+          Contáctanos
+        </a>
+      </p>
     </div>
   </div>
 </footer>

@@ -162,7 +162,49 @@
 }
 
 /* ==========================================
-   5. RESPONSIVE (MOBILE FIRST)
+   5. SECCIÓN INFERIOR BIZFLOW
+========================================== */
+.site-footer__bizflow {
+  background-color: #000000e0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-block: 24px;
+}
+
+.site-footer__bizflow-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.site-footer__bizflow-logo {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+}
+
+.site-footer__bizflow-text {
+  font-size: 13px;
+  line-height: 20px;
+  color: rgba(241, 245, 249, 0.8);
+}
+
+.site-footer__bizflow-link {
+  color: #82b4ff;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--transition-state);
+}
+
+.site-footer__bizflow-link:hover {
+  color: #c392ff;
+}
+
+/* ==========================================
+   6. RESPONSIVE (MOBILE FIRST)
 ========================================== */
 @media (min-width: 640px) {
   .site-footer__bottom-inner {

@@ -14,7 +14,25 @@ const mensajesWhatsAppFooter: Record<string, string> = {
     'Hola, me comunico desde el sitio web de Argos Ingeniería y Construcción para solicitar información corporativa.',
 };
 
+// ==========================================
+// CONFIGURACIÓN DE WHATSAPP DE BIZFLOW
+// ==========================================
+
+const numeroWhatsAppBizFlow = '591XXXXXXXX';
+
+const mensajesWhatsAppBizFlow: Record<string, string> = {
+  contactoBizFlow:
+    'Hola BizFlow, vi esta página web y me gustaría cotizar una web como esta.',
+};
+
 function abrirWhatsAppFooter(identificador: string): void {
+  const mensajeBizFlow = mensajesWhatsAppBizFlow[identificador];
+  if (mensajeBizFlow) {
+    const enlaceWhatsApp = `https://wa.me/${numeroWhatsAppBizFlow}?text=${encodeURIComponent(mensajeBizFlow)}`;
+    window.open(enlaceWhatsApp, '_blank', 'noopener,noreferrer');
+    return;
+  }
+
   const mensaje = mensajesWhatsAppFooter[identificador];
   if (!mensaje) {
     return;
