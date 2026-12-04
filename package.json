@@ -1,0 +1,19 @@
+{
+  "name": "argos-ingenieria-construccion",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sitio web corporativo de ARGOS Ingeniería y Construcción desarrollado con Astro.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^5.7.13"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}

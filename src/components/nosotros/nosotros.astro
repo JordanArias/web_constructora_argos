@@ -1,0 +1,216 @@
+---
+/**
+ * Módulo de la página Nosotros.
+ * Presenta la historia de la empresa, misión, visión y valores,
+ * equipo directivo y sección de contacto corporativo.
+ */
+import { Image } from 'astro:assets';
+import './nosotros.css';
+
+import imgSedeArgos from '../../assets/images/obras/edificio-cristal-acero.jpg';
+import imgRicardoSalgado from '../../assets/images/equipo/ricardo-salgado.jpg';
+import imgValeriaDominguez from '../../assets/images/equipo/valeria-dominguez.jpg';
+import imgMauricioHerrera from '../../assets/images/equipo/mauricio-herrera.jpg';
+---
+
+<div id="modulo-nosotros">
+  <!-- PRESENTACIÓN E HISTORIA -->
+  <section class="site-container nosotros-historia">
+    <div class="nosotros-historia__grid">
+      <div class="nosotros-historia__content">
+        <div class="nosotros-historia__header">
+          <span class="section-eyebrow">Nuestra Historia</span>
+          <h1 class="nosotros-historia__title">Dos Décadas Edificando Solidez y Confianza</h1>
+        </div>
+        <p class="nosotros-historia__lead">
+          Fundada en 2005, Argos Ingeniería nació con el propósito de transformar la construcción tradicional mediante cálculo estructural de vanguardia, procesos transparentes y ejecución sin concesiones.
+        </p>
+        <p class="nosotros-historia__text">
+          Hoy operamos en los principales corredores económicos del país con más de 150 obras entregadas en tiempo y presupuesto, respaldados por certificaciones internacionales de calidad y seguridad industrial.
+        </p>
+        <div class="nosotros-historia__metrics">
+          <div class="nosotros-historia__metric-card">
+            <div class="nosotros-historia__metric-value">20+</div>
+            <div class="nosotros-historia__metric-label">Años de historia</div>
+          </div>
+          <div class="nosotros-historia__metric-card">
+            <div class="nosotros-historia__metric-value">1.2M</div>
+            <div class="nosotros-historia__metric-label">m² construidos</div>
+          </div>
+          <div class="nosotros-historia__metric-card">
+            <div class="nosotros-historia__metric-value">ISO</div>
+            <div class="nosotros-historia__metric-label">9001 &amp; 45001</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nosotros-historia__media">
+        <div class="nosotros-historia__image-frame">
+          <Image src={imgSedeArgos} alt="Sede corporativa de Argos Ingeniería al anochecer" width={960} height={640} format="webp" loading="eager" fetchpriority="high" class="nosotros-historia__img" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISIÓN, VISIÓN Y VALORES -->
+  <section class="nosotros-identidad">
+    <div class="site-container">
+      <div class="nosotros-section-header">
+        <span class="section-eyebrow">Identidad Corporativa</span>
+        <h2 class="nosotros-section-title">Misión, Visión y Valores</h2>
+      </div>
+      <div class="nosotros-identidad__grid">
+        <article class="nosotros-identidad__card">
+          <span class="material-symbols-outlined nosotros-identidad__icon" aria-hidden="true">flag</span>
+          <h3 class="nosotros-identidad__title">Misión</h3>
+          <p class="nosotros-identidad__desc">
+            Diseñar y construir obras de ingeniería y arquitectura con los más altos estándares técnicos, optimizando recursos y generando valor duradero para nuestros clientes y las ciudades.
+          </p>
+        </article>
+        <article class="nosotros-identidad__card">
+          <span class="material-symbols-outlined nosotros-identidad__icon" aria-hidden="true">visibility</span>
+          <h3 class="nosotros-identidad__title">Visión</h3>
+          <p class="nosotros-identidad__desc">
+            Consolidarnos como la firma constructora referente en innovación tecnológica, edificación sostenible e infraestructura estratégica en América Latina.
+          </p>
+        </article>
+        <article class="nosotros-identidad__card">
+          <span class="material-symbols-outlined nosotros-identidad__icon" aria-hidden="true">verified</span>
+          <h3 class="nosotros-identidad__title">Valores</h3>
+          <p class="nosotros-identidad__desc">
+            Integridad contractual, rigor estructural, seguridad laboral irrestricta, innovación continua y respeto por el entorno urbano y ambiental.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPO DIRECTIVO DE INGENIERÍA Y ARQUITECTURA -->
+  <section class="site-container nosotros-equipo">
+    <div class="nosotros-section-header">
+      <span class="section-eyebrow">Liderazgo Técnico</span>
+      <h2 class="nosotros-section-title">Equipo de Especialistas</h2>
+    </div>
+    <div class="nosotros-equipo__grid">
+      <article class="equipo-card">
+        <div class="equipo-card__media">
+          <Image src={imgRicardoSalgado} alt="Ing. Ricardo Salgado, Director General" width={640} height={480} format="webp" loading="lazy" class="equipo-card__img" />
+        </div>
+        <div class="equipo-card__body">
+          <h3 class="equipo-card__name">Ing. Ricardo Salgado</h3>
+          <span class="section-eyebrow">Director General · Ing. Civil</span>
+          <p class="equipo-card__bio">Más de 24 años dirigiendo proyectos de infraestructura pesada y torres corporativas.</p>
+        </div>
+      </article>
+
+      <article class="equipo-card">
+        <div class="equipo-card__media">
+          <Image src={imgValeriaDominguez} alt="Arq. Valeria Domínguez, Directora de Arquitectura" width={640} height={480} format="webp" loading="lazy" class="equipo-card__img" />
+        </div>
+        <div class="equipo-card__body">
+          <h3 class="equipo-card__name">Arq. Valeria Domínguez</h3>
+          <span class="section-eyebrow">Directora de Arquitectura y BIM</span>
+          <p class="equipo-card__bio">Especialista en diseño bioclimático, certificación LEED y coordinación digital BIM 5D.</p>
+        </div>
+      </article>
+
+      <article class="equipo-card">
+        <div class="equipo-card__media">
+          <Image src={imgMauricioHerrera} alt="Ing. Mauricio Herrera, Director de Estructuras" width={640} height={480} format="webp" loading="lazy" class="equipo-card__img" />
+        </div>
+        <div class="equipo-card__body">
+          <h3 class="equipo-card__name">Ing. Mauricio Herrera</h3>
+          <span class="section-eyebrow">Director de Ingeniería Estructural</span>
+          <p class="equipo-card__bio">Maestro en Ingeniería Estructural enfocado en diseño sismorresistente y cimentaciones profundas.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- COMPROMISO Y CONTACTO -->
+  <section id="contacto" class="nosotros-contacto">
+    <div class="site-container nosotros-contacto__grid">
+      <div class="nosotros-contacto__info">
+        <div>
+          <span class="section-eyebrow">Hablemos de tu Proyecto</span>
+          <h2 class="nosotros-section-title">Información de Contacto</h2>
+          <p class="nosotros-contacto__desc">
+            Nuestro equipo comercial y técnico está disponible para atender licitaciones, alianzas y cotizaciones privadas.
+          </p>
+        </div>
+
+        <div class="nosotros-contacto__card">
+          <div class="nosotros-contacto__item">
+            <span class="material-symbols-outlined nosotros-contacto__icon" aria-hidden="true">location_on</span>
+            <div>
+              <div class="nosotros-contacto__item-title">Oficinas Centrales</div>
+              <div class="nosotros-contacto__item-value">Av. Paseo de la Reforma 480, Piso 18, Cuauhtémoc, Ciudad de México</div>
+            </div>
+          </div>
+
+          <div class="nosotros-contacto__item">
+            <span class="material-symbols-outlined nosotros-contacto__icon" aria-hidden="true">call</span>
+            <div>
+              <div class="nosotros-contacto__item-title">Teléfono Directo</div>
+              <div class="nosotros-contacto__item-mono">+52 55 4120 8900</div>
+            </div>
+          </div>
+
+          <div class="nosotros-contacto__item">
+            <span class="material-symbols-outlined nosotros-contacto__icon" aria-hidden="true">mail</span>
+            <div>
+              <div class="nosotros-contacto__item-title">Correo Electrónico</div>
+              <a href="mailto:contacto@argosingenieria.mx" class="nosotros-contacto__item-email">contacto@argosingenieria.mx</a>
+            </div>
+          </div>
+
+          <div class="nosotros-contacto__whatsapp-row">
+            <button type="button" data-whatsapp-id="contactoNosotros" class="btn-secondary">
+              <span class="material-symbols-outlined btn-icon" aria-hidden="true">chat</span>
+              <span>Escribir por WhatsApp</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="nosotros-contacto__form-card">
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="contact-form__field">
+            <label for="contact-name" class="contact-form__label">Nombre completo</label>
+            <input id="contact-name" name="nombre" type="text" required autocomplete="name" placeholder="Tu nombre" class="contact-form__control" />
+          </div>
+
+          <div class="contact-form__field">
+            <label for="contact-email" class="contact-form__label">Correo electrónico</label>
+            <input id="contact-email" name="correo" type="email" required autocomplete="email" placeholder="nombre@empresa.com" class="contact-form__control" />
+          </div>
+
+          <div class="contact-form__field contact-form__field--full">
+            <label for="contact-subject" class="contact-form__label">Asunto</label>
+            <input id="contact-subject" name="asunto" type="text" required placeholder="Ej. Licitación de nave industrial o torre corporativa" class="contact-form__control" />
+          </div>
+
+          <div class="contact-form__field contact-form__field--full">
+            <label for="contact-message" class="contact-form__label">Mensaje</label>
+            <textarea id="contact-message" name="mensaje" rows="4" required placeholder="Cuéntanos sobre tu proyecto o requerimiento..." class="contact-form__control"></textarea>
+          </div>
+
+          <div class="contact-form__submit-row">
+            <button type="submit" class="btn-primary">
+              <span>Enviar Mensaje</span>
+              <span class="material-symbols-outlined btn-icon" aria-hidden="true">send</span>
+            </button>
+            <span id="contact-feedback" role="status" aria-live="polite" class="contact-form__feedback" hidden>
+              Mensaje enviado correctamente. Nos pondremos en contacto contigo.
+            </span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  import { inicializarModuloNosotros } from './nosotros';
+  inicializarModuloNosotros();
+</script>

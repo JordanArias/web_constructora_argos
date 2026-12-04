@@ -1,0 +1,274 @@
+---
+/**
+ * Módulo de la página de Inicio.
+ * Reúne el hero principal, accesos a servicios destacados, presentación corporativa,
+ * galería de proyectos destacados e indicadores estadísticos.
+ */
+import { Image } from 'astro:assets';
+import './home.css';
+
+import imgHeroInicio from '../../assets/images/obras/hero-inicio.jpg';
+import imgEdificioCristal from '../../assets/images/obras/edificio-cristal-acero.jpg';
+import imgTorreHorizonte from '../../assets/images/obras/torre-horizonte.jpg';
+import imgSedeCorporativa from '../../assets/images/obras/sede-corporativa.jpg';
+import imgPuenteFluvial from '../../assets/images/obras/puente-fluvial.jpg';
+import imgCentroEmpresarial from '../../assets/images/obras/centro-empresarial.jpg';
+---
+
+<div id="modulo-inicio">
+  <!-- HERO PRINCIPAL -->
+  <section class="home-hero">
+    <div class="home-hero__media">
+      <Image src={imgHeroInicio} alt="Rascacielos corporativos iluminados al atardecer frente al agua" width={1600} height={900} format="webp" loading="eager" fetchpriority="high" class="home-hero__img" />
+      <div class="home-hero__scrim" aria-hidden="true"></div>
+    </div>
+
+    <div class="site-container home-hero__content">
+      <div class="home-hero__grid">
+        <div class="home-hero__main">
+          <div class="home-hero__title-wrap">
+            <h1 class="home-hero__title">
+              Impulsando <span class="home-hero__accent">la Ingeniería</span> y Construcción Innovadora
+            </h1>
+          </div>
+          <p class="home-hero__subtitle">
+            Ofrecemos soluciones estructurales de alto nivel que construyen entornos urbanos más sólidos, eficientes y sostenibles para el futuro.
+          </p>
+          <div class="home-hero__actions">
+            <a href="/proyectos" class="btn-primary">
+              <span>Explorar Proyectos</span>
+              <span class="material-symbols-outlined btn-icon" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a href="/servicios" class="btn-secondary">
+              <span>Nuestros Servicios</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Insignia flotante 20+ Años -->
+        <div class="home-hero__badge-col">
+          <div class="home-hero__badge">
+            <span class="material-symbols-outlined home-hero__badge-icon" aria-hidden="true">groups</span>
+            <div>
+              <div class="home-hero__badge-value">20+</div>
+              <div class="home-hero__badge-label">Años de Excelencia</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUATRO TARJETAS DE SERVICIOS DESTACADOS -->
+  <section aria-label="Servicios destacados" class="site-container home-highlights">
+    <div class="home-highlights__grid">
+      <a href="/servicios#infraestructura" class="home-highlights__card">
+        <span class="material-symbols-outlined home-highlights__icon" aria-hidden="true">engineering</span>
+        <h2 class="home-highlights__title">Infraestructura Civil</h2>
+        <p class="home-highlights__desc">Obras viales, puentes y conectividad urbana de alta resistencia.</p>
+      </a>
+      <a href="/servicios#comercial" class="home-highlights__card">
+        <span class="material-symbols-outlined home-highlights__icon" aria-hidden="true">apartment</span>
+        <h2 class="home-highlights__title">Edificación Comercial</h2>
+        <p class="home-highlights__desc">Torres corporativas y complejos de uso mixto de alto desempeño.</p>
+      </a>
+      <a href="/servicios#arquitectonico" class="home-highlights__card">
+        <span class="material-symbols-outlined home-highlights__icon" aria-hidden="true">location_city</span>
+        <h2 class="home-highlights__title">Soluciones Urbanas</h2>
+        <p class="home-highlights__desc">Planificación inteligente y sostenible para desafíos metropolitanos.</p>
+      </a>
+      <a href="/servicios#remodelaciones" class="home-highlights__card">
+        <span class="material-symbols-outlined home-highlights__icon" aria-hidden="true">construction</span>
+        <h2 class="home-highlights__title">Gestión de Proyectos</h2>
+        <p class="home-highlights__desc">Control integral garantizando calidad, seguridad y entrega puntual.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- PRESENTACIÓN BREVE Y ESPECIALIDADES -->
+  <section class="home-about">
+    <div class="site-container home-about__grid">
+      <div class="home-about__media-col">
+        <div class="home-about__image-frame">
+          <Image src={imgEdificioCristal} alt="Edificio corporativo contemporáneo de cristal y acero al atardecer" width={960} height={640} format="webp" loading="lazy" class="home-about__image" />
+        </div>
+      </div>
+
+      <div class="home-about__text-col">
+        <span class="section-eyebrow">Sobre Nosotros</span>
+        <h2 class="home-about__title">Ingeniería que Avanza. Confianza que Perdura.</h2>
+        <p class="home-about__desc">
+          En Argos Ingeniería combinamos innovación tecnológica, rigor estructural y más de dos décadas de experiencia para entregar edificaciones que trascienden en el tiempo.
+        </p>
+        <div class="home-about__actions">
+          <a href="/nosotros" class="btn-primary">
+            <span>Conocer Más</span>
+          </a>
+          <button type="button" data-whatsapp-id="asesoriaInicio" class="btn-secondary">
+            <span class="material-symbols-outlined btn-icon" aria-hidden="true">chat</span>
+            <span>Asesoría WhatsApp</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="home-about__specialties">
+        <span class="section-eyebrow">Nuestras Especialidades</span>
+        <ul class="home-about__list">
+          <li class="home-about__list-item">
+            <span class="home-about__list-badge">
+              <span class="material-symbols-outlined home-about__list-icon" aria-hidden="true">precision_manufacturing</span>
+            </span>
+            <span class="home-about__list-label">Ingeniería Avanzada</span>
+          </li>
+          <li class="home-about__list-item">
+            <span class="home-about__list-badge">
+              <span class="material-symbols-outlined home-about__list-icon" aria-hidden="true">analytics</span>
+            </span>
+            <span class="home-about__list-label">Planificación Estratégica</span>
+          </li>
+          <li class="home-about__list-item">
+            <span class="home-about__list-badge">
+              <span class="material-symbols-outlined home-about__list-icon" aria-hidden="true">eco</span>
+            </span>
+            <span class="home-about__list-label">Soluciones Sostenibles</span>
+          </li>
+          <li class="home-about__list-item">
+            <span class="home-about__list-badge">
+              <span class="material-symbols-outlined home-about__list-icon" aria-hidden="true">architecture</span>
+            </span>
+            <span class="home-about__list-label">Diseño Innovador</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERÍA DE PROYECTOS DESTACADOS E INDICADORES -->
+  <section class="site-container home-projects">
+    <div class="home-projects__header">
+      <div>
+        <span class="section-eyebrow">Nuestro Trabajo</span>
+        <h2 class="home-projects__title">Proyectos Destacados</h2>
+      </div>
+      <div class="home-projects__aside">
+        <p class="home-projects__lead">
+          Desde torres emblemáticas hasta puentes estratégicos, construimos obras que transforman ciudades.
+        </p>
+        <div class="home-projects__nav-btns">
+          <a href="/proyectos" aria-label="Ver portafolio de proyectos" class="home-projects__circle-btn home-projects__circle-btn--secondary">
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          </a>
+          <a href="/proyectos" aria-label="Explorar todos los proyectos" class="home-projects__circle-btn home-projects__circle-btn--primary">
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="home-projects__grid">
+      <a href="/proyectos" class="home-projects__card">
+        <div class="home-projects__thumb">
+          <Image src={imgTorreHorizonte} alt="Torre Horizonte iluminada al anochecer" width={640} height={360} format="webp" loading="lazy" class="home-projects__img" />
+        </div>
+        <div class="home-projects__body">
+          <div>
+            <h3 class="home-projects__name">Torre Horizonte</h3>
+            <p class="home-projects__category">Desarrollo Vertical</p>
+          </div>
+          <span class="home-projects__icon-badge">
+            <span class="material-symbols-outlined home-projects__icon" aria-hidden="true">domain</span>
+          </span>
+        </div>
+      </a>
+
+      <a href="/proyectos" class="home-projects__card">
+        <div class="home-projects__thumb">
+          <Image src={imgSedeCorporativa} alt="Sede Corporativa Argos de cristal y acero" width={640} height={360} format="webp" loading="lazy" class="home-projects__img" />
+        </div>
+        <div class="home-projects__body">
+          <div>
+            <h3 class="home-projects__name">Sede Corporativa</h3>
+            <p class="home-projects__category">Edificio Comercial</p>
+          </div>
+          <span class="home-projects__icon-badge">
+            <span class="material-symbols-outlined home-projects__icon" aria-hidden="true">business</span>
+          </span>
+        </div>
+      </a>
+
+      <a href="/proyectos" class="home-projects__card">
+        <div class="home-projects__thumb">
+          <Image src={imgPuenteFluvial} alt="Puente Fluvial atirantado iluminado sobre el río" width={640} height={360} format="webp" loading="lazy" class="home-projects__img" />
+        </div>
+        <div class="home-projects__body">
+          <div>
+            <h3 class="home-projects__name">Puente Fluvial</h3>
+            <p class="home-projects__category">Obra de Infraestructura</p>
+          </div>
+          <span class="home-projects__icon-badge">
+            <span class="material-symbols-outlined home-projects__icon" aria-hidden="true">route</span>
+          </span>
+        </div>
+      </a>
+
+      <a href="/proyectos" class="home-projects__card">
+        <div class="home-projects__thumb">
+          <Image src={imgCentroEmpresarial} alt="Centro Empresarial Reforma con fachada geométrica" width={640} height={360} format="webp" loading="lazy" class="home-projects__img" />
+        </div>
+        <div class="home-projects__body">
+          <div>
+            <h3 class="home-projects__name">Centro Empresarial</h3>
+            <p class="home-projects__category">Desarrollo Urbano</p>
+          </div>
+          <span class="home-projects__icon-badge">
+            <span class="material-symbols-outlined home-projects__icon" aria-hidden="true">corporate_fare</span>
+          </span>
+        </div>
+      </a>
+    </div>
+
+    <!-- INDICADORES ESTADÍSTICOS -->
+    <div class="home-stats">
+      <div class="home-stats__item">
+        <span class="material-symbols-outlined home-stats__icon" aria-hidden="true">emoji_events</span>
+        <div>
+          <div class="home-stats__value">150+</div>
+          <div class="home-stats__title">Proyectos Completados</div>
+          <div class="home-stats__sub">En múltiples sectores</div>
+        </div>
+      </div>
+
+      <div class="home-stats__item">
+        <span class="material-symbols-outlined home-stats__icon" aria-hidden="true">groups</span>
+        <div>
+          <div class="home-stats__value">98%</div>
+          <div class="home-stats__title">Satisfacción del Cliente</div>
+          <div class="home-stats__sub">Calidad comprobada</div>
+        </div>
+      </div>
+
+      <div class="home-stats__item">
+        <span class="material-symbols-outlined home-stats__icon" aria-hidden="true">engineering</span>
+        <div>
+          <div class="home-stats__value">500+</div>
+          <div class="home-stats__title">Especialistas</div>
+          <div class="home-stats__sub">Ingenieros y arquitectos</div>
+        </div>
+      </div>
+
+      <div class="home-stats__item">
+        <span class="material-symbols-outlined home-stats__icon" aria-hidden="true">verified_user</span>
+        <div>
+          <div class="home-stats__value home-stats__value--compact">Seguridad Primero</div>
+          <div class="home-stats__title">Cero Incidentes</div>
+          <div class="home-stats__sub">Protocolo en cada obra</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  import { inicializarModuloInicio } from './home';
+  inicializarModuloInicio();
+</script>

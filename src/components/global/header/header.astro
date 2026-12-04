@@ -1,0 +1,61 @@
+---
+/**
+ * Encabezado corporativo compartido en todas las páginas.
+ * Resalta automáticamente la ruta activa y gestiona el menú móvil.
+ */
+import './header.css';
+
+interface Props {
+  paginaActiva: 'inicio' | 'servicios' | 'proyectos' | 'nosotros';
+}
+
+const { paginaActiva } = Astro.props;
+const enlaceContacto = paginaActiva === 'nosotros' ? '#contacto' : '/nosotros#contacto';
+---
+
+<header class="site-header">
+  <div class="site-container site-header__inner">
+    <a href="/" class="site-header__brand" aria-label="ARGOS Ingeniería y Construcción - Ir al inicio">
+      <svg class="site-header__logo" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M20 3L35 11.5V28.5L20 37L5 28.5V11.5L20 3Z" stroke="currentColor" stroke-width="2.5" />
+        <path d="M13 26L20 12L27 26M15.5 21.5H24.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <div class="site-header__brand-text">
+        <span class="site-header__brand-name">ARGOS</span>
+        <span class="site-header__brand-tagline">Ingeniería y Construcción</span>
+      </div>
+    </a>
+
+    <nav aria-label="Navegación principal" class="site-header__nav">
+      <a href="/" class:list={['site-header__link', { 'site-header__link--active': paginaActiva === 'inicio' }]} aria-current={paginaActiva === 'inicio' ? 'page' : undefined}>Inicio</a>
+      <a href="/servicios" class:list={['site-header__link', { 'site-header__link--active': paginaActiva === 'servicios' }]} aria-current={paginaActiva === 'servicios' ? 'page' : undefined}>Servicios</a>
+      <a href="/proyectos" class:list={['site-header__link', { 'site-header__link--active': paginaActiva === 'proyectos' }]} aria-current={paginaActiva === 'proyectos' ? 'page' : undefined}>Proyectos</a>
+      <a href="/nosotros" class:list={['site-header__link', { 'site-header__link--active': paginaActiva === 'nosotros' }]} aria-current={paginaActiva === 'nosotros' ? 'page' : undefined}>Nosotros</a>
+    </nav>
+
+    <div class="site-header__actions">
+      <a href={enlaceContacto} class="btn-primary site-header__cta">
+        <span>Contáctanos</span>
+      </a>
+      <button id="mobile-menu-btn" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobile-menu" class="site-header__menu-btn">
+        <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Menú desplegable para dispositivos móviles -->
+  <div id="mobile-menu" class="site-header__mobile-menu" hidden>
+    <nav aria-label="Navegación móvil" class="site-header__mobile-nav">
+      <a href="/" class:list={['site-header__mobile-link', { 'site-header__mobile-link--active': paginaActiva === 'inicio' }]} aria-current={paginaActiva === 'inicio' ? 'page' : undefined}>Inicio</a>
+      <a href="/servicios" class:list={['site-header__mobile-link', { 'site-header__mobile-link--active': paginaActiva === 'servicios' }]} aria-current={paginaActiva === 'servicios' ? 'page' : undefined}>Servicios</a>
+      <a href="/proyectos" class:list={['site-header__mobile-link', { 'site-header__mobile-link--active': paginaActiva === 'proyectos' }]} aria-current={paginaActiva === 'proyectos' ? 'page' : undefined}>Proyectos</a>
+      <a href="/nosotros" class:list={['site-header__mobile-link', { 'site-header__mobile-link--active': paginaActiva === 'nosotros' }]} aria-current={paginaActiva === 'nosotros' ? 'page' : undefined}>Nosotros</a>
+      <a href={enlaceContacto} class="btn-primary site-header__mobile-cta">Contáctanos</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  import { inicializarHeader } from './header';
+  inicializarHeader();
+</script>

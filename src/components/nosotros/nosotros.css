@@ -1,0 +1,436 @@
+/* ==========================================
+   1. PRESENTACIÓN E HISTORIA
+========================================== */
+.nosotros-historia {
+  padding-block: 64px;
+}
+
+.nosotros-historia__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.nosotros-historia__content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.nosotros-historia__header {
+  border-left: 2px solid var(--color-primary);
+  padding-left: 24px;
+}
+
+.nosotros-historia__title {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-on-surface);
+  text-wrap: balance;
+}
+
+.nosotros-historia__lead {
+  font-size: 17px;
+  line-height: 26px;
+  color: var(--color-on-surface-variant);
+  text-wrap: pretty;
+}
+
+.nosotros-historia__text {
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--color-on-surface-variant);
+  text-wrap: pretty;
+}
+
+.nosotros-historia__metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.nosotros-historia__metric-card {
+  background-color: var(--color-surface-container);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-md);
+  padding: 14px;
+}
+
+.nosotros-historia__metric-value {
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.nosotros-historia__metric-label {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--color-on-surface-variant);
+}
+
+.nosotros-historia__image-frame {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-outline);
+  background-color: var(--color-surface-container);
+}
+
+.nosotros-historia__img {
+  width: 100%;
+  height: 384px;
+  object-fit: cover;
+}
+
+/* ==========================================
+   2. MISIÓN, VISIÓN Y VALORES
+========================================== */
+.nosotros-identidad {
+  background-color: var(--color-surface-container-low);
+  border-block: 1px solid var(--color-outline-variant);
+  padding-block: 64px;
+}
+
+.nosotros-section-header {
+  margin-bottom: 40px;
+}
+
+.nosotros-section-title {
+  margin-top: 4px;
+  font-family: var(--font-headline);
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 700;
+  color: var(--color-on-surface);
+}
+
+.nosotros-identidad__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.nosotros-identidad__card {
+  background-color: var(--color-surface-container);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nosotros-identidad__icon {
+  font-size: 40px;
+  color: var(--color-primary);
+}
+
+.nosotros-identidad__title {
+  font-family: var(--font-headline);
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: 0.25px;
+  font-weight: 700;
+  color: var(--color-on-surface);
+}
+
+.nosotros-identidad__desc {
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--color-on-surface-variant);
+  text-wrap: pretty;
+}
+
+/* ==========================================
+   3. EQUIPO DE ESPECIALISTAS
+========================================== */
+.nosotros-equipo {
+  padding-block: 64px;
+}
+
+.nosotros-equipo__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.equipo-card {
+  background-color: var(--color-surface-container);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.equipo-card__media {
+  height: 256px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+.equipo-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.equipo-card__body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.equipo-card__name {
+  font-family: var(--font-headline);
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: 0.25px;
+  font-weight: 700;
+  color: var(--color-on-surface);
+}
+
+.equipo-card__bio {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--color-on-surface-variant);
+}
+
+/* ==========================================
+   4. CONTACTO CORPORATIVO
+========================================== */
+.nosotros-contacto {
+  background-color: var(--color-surface-container-low);
+  border-top: 1px solid var(--color-outline-variant);
+  padding-block: 64px;
+  scroll-margin-top: 80px;
+}
+
+.nosotros-contacto__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.nosotros-contacto__info {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.nosotros-contacto__desc {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--color-on-surface-variant);
+}
+
+.nosotros-contacto__card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background-color: var(--color-surface-container);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-md);
+  padding: 24px;
+}
+
+.nosotros-contacto__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.nosotros-contacto__icon {
+  font-size: 24px;
+  color: var(--color-primary);
+}
+
+.nosotros-contacto__item-title {
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.15px;
+  font-weight: 600;
+  color: var(--color-on-surface);
+}
+
+.nosotros-contacto__item-value {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--color-on-surface-variant);
+}
+
+.nosotros-contacto__item-mono {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0.25px;
+  font-weight: 500;
+  color: var(--color-on-surface-variant);
+}
+
+.nosotros-contacto__item-email {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--color-primary);
+}
+
+.nosotros-contacto__whatsapp-row {
+  padding-top: 12px;
+  border-top: 1px solid var(--color-outline-variant);
+}
+
+.nosotros-contacto__form-card {
+  background-color: var(--color-surface-container);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+}
+
+.contact-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.contact-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.contact-form__label {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.8px;
+  font-weight: 600;
+  color: var(--color-on-surface);
+}
+
+.contact-form__control {
+  width: 100%;
+  border-radius: var(--radius-default);
+  background-color: var(--color-surface-container-low);
+  border: 1px solid var(--color-outline);
+  padding: 10px 16px;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--color-on-surface);
+  transition: border-color var(--transition-state), box-shadow var(--transition-state);
+}
+
+.contact-form__control::placeholder {
+  color: var(--color-on-surface-variant);
+}
+
+.contact-form__control:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+.contact-form__control--error {
+  border-color: var(--color-error);
+}
+
+.contact-form__submit-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 8px;
+}
+
+.contact-form__feedback {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--color-success);
+}
+
+.contact-form__feedback--error {
+  color: var(--color-error);
+}
+
+.contact-form__feedback[hidden] {
+  display: none;
+}
+
+/* ==========================================
+   5. RESPONSIVE (MOBILE FIRST)
+========================================== */
+@media (min-width: 640px) {
+  .nosotros-historia__metrics {
+    gap: 16px;
+  }
+
+  .nosotros-historia__metric-card {
+    padding: 16px;
+  }
+
+  .contact-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-form__field--full,
+  .contact-form__submit-row {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 768px) {
+  .nosotros-historia__title {
+    font-size: 40px;
+    line-height: 48px;
+    letter-spacing: -0.25px;
+  }
+
+  .nosotros-section-title {
+    font-size: 34px;
+    line-height: 42px;
+    letter-spacing: -0.25px;
+  }
+
+  .nosotros-identidad__grid,
+  .nosotros-equipo__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .nosotros-contacto__form-card {
+    padding: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .nosotros-historia__grid,
+  .nosotros-contacto__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .nosotros-historia__content,
+  .nosotros-historia__media {
+    grid-column: span 6;
+  }
+
+  .nosotros-contacto__info {
+    grid-column: span 5;
+  }
+
+  .nosotros-contacto__form-card {
+    grid-column: span 7;
+  }
+}

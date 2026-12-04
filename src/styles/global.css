@@ -1,0 +1,251 @@
+/* ==========================================
+   1. VARIABLES DE IDENTIDAD VISUAL
+========================================== */
+:root {
+  /* Paleta de colores corporativa */
+  --color-primary: #E89B25;
+  --color-on-primary: #071426;
+  --color-primary-hover: #F2AD3D;
+  --color-primary-container: #2A1700;
+  --color-on-primary-container: #FFDDB7;
+
+  /* Superficies y fondos */
+  --color-surface: #071426;
+  --color-surface-dim: #050E1C;
+  --color-surface-container-low: #0B1E36;
+  --color-surface-container: #0F243F;
+  --color-surface-container-high: #163254;
+
+  /* Textos */
+  --color-on-surface: #F1F5F9;
+  --color-on-surface-variant: #9FB3C8;
+
+  /* Bordes */
+  --color-outline: #27466B;
+  --color-outline-variant: #18314F;
+
+  /* Estados */
+  --color-error: #FF5449;
+  --color-on-error: #2A2A2A;
+  --color-success: #22C55E;
+  --color-on-success: #071426;
+
+  /* Radios de borde */
+  --radius-sm: 4px;
+  --radius-default: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Espaciados y contenedor */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-section: 64px;
+  --container-max: 1280px;
+
+  /* Tipografías */
+  --font-display: 'Mulish', sans-serif;
+  --font-headline: 'Mulish', sans-serif;
+  --font-body: 'Radio Canada Big', sans-serif;
+  --font-mono: 'Source Code Pro', monospace;
+
+  /* Transiciones */
+  --transition-state: 150ms ease-out;
+  --transition-surface-enter: 280ms cubic-bezier(0.2, 0, 0, 1);
+  --transition-surface-exit: 180ms cubic-bezier(0.3, 0, 1, 1);
+}
+
+/* ==========================================
+   2. RESET Y ESTILOS BASE
+========================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 22px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+figure {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ==========================================
+   3. ICONOS MATERIAL SYMBOLS
+========================================== */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   4. UTILIDADES DE LAYOUT COMPARTIDAS
+========================================== */
+.site-main {
+  flex: 1;
+}
+
+.site-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--space-lg);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: var(--radius-default);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* ==========================================
+   5. BOTONES COMPARTIDOS
+========================================== */
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: var(--radius-default);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.25px;
+  font-weight: 600;
+  transition: background-color var(--transition-state), color var(--transition-state), border-color var(--transition-state);
+}
+
+.btn-primary {
+  border: 1px solid transparent;
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.btn-secondary {
+  border: 1px solid var(--color-outline);
+  background-color: rgba(11, 30, 54, 0.9);
+  color: var(--color-on-surface);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-surface-container-high);
+}
+
+.btn-icon {
+  font-size: 16px;
+}
+
+/* ==========================================
+   6. ETIQUETA DE SECCIÓN COMPARTIDA
+========================================== */
+.section-eyebrow {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.8px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}

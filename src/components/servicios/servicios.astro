@@ -1,0 +1,315 @@
+---
+/**
+ * Módulo de la página de Servicios.
+ * Presenta el catálogo de 6 líneas de servicio y el formulario de cotización técnica.
+ */
+import { Image } from 'astro:assets';
+import './servicios.css';
+
+import imgSedeCorporativa from '../../assets/images/obras/sede-corporativa.jpg';
+import imgResidencial from '../../assets/images/obras/construccion-residencial.jpg';
+import imgIndustrial from '../../assets/images/obras/construccion-industrial.jpg';
+import imgPuenteFluvial from '../../assets/images/obras/puente-fluvial.jpg';
+import imgEdificioCristal from '../../assets/images/obras/edificio-cristal-acero.jpg';
+import imgCentroEmpresarial from '../../assets/images/obras/centro-empresarial.jpg';
+---
+
+<div id="modulo-servicios">
+  <!-- HERO INTRODUCTORIO -->
+  <section class="servicios-hero">
+    <div class="servicios-hero__media">
+      <Image src={imgSedeCorporativa} alt="Edificio corporativo moderno iluminado al atardecer" width={1600} height={900} format="webp" loading="eager" fetchpriority="high" class="servicios-hero__img" />
+      <div class="servicios-hero__scrim" aria-hidden="true"></div>
+    </div>
+    <div class="site-container servicios-hero__content">
+      <div class="servicios-hero__box">
+        <span class="section-eyebrow">Soluciones Integrales</span>
+        <h1 class="servicios-hero__title">Servicios de Ingeniería y Construcción de Alto Nivel</h1>
+        <p class="servicios-hero__desc">
+          Ejecutamos proyectos llave en mano desde la ingeniería conceptual hasta la entrega operativa, integrando tecnología BIM, eficiencia energética y control estricto de obra.
+        </p>
+        <div class="servicios-hero__cta">
+          <a href="#cotizar" class="btn-primary">
+            <span>Solicitar Cotización</span>
+            <span class="material-symbols-outlined btn-icon" aria-hidden="true">arrow_downward</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO DE 6 SERVICIOS -->
+  <section aria-label="Catálogo de servicios" class="site-container servicios-catalogo">
+    <div class="servicios-catalogo__grid">
+      <!-- 1. Construcción Residencial -->
+      <article id="residencial" class="servicio-card">
+        <div class="servicio-card__media">
+          <Image src={imgResidencial} alt="Complejo residencial contemporáneo con terrazas iluminadas" width={720} height={405} format="webp" loading="lazy" class="servicio-card__img" />
+        </div>
+        <div class="servicio-card__body">
+          <div class="servicio-card__top">
+            <div class="servicio-card__meta">
+              <span class="section-eyebrow">Habitacional</span>
+              <span class="material-symbols-outlined servicio-card__icon" aria-hidden="true">home_work</span>
+            </div>
+            <h2 class="servicio-card__title">Construcción Residencial</h2>
+            <p class="servicio-card__desc">
+              Torres departamentales y conjuntos habitacionales de alta gama con acabados arquitectónicos durables, aislamiento acústico y eficiencia térmica.
+            </p>
+          </div>
+          <footer class="servicio-card__footer">
+            <span class="servicio-card__tag">Llave en mano</span>
+            <div class="servicio-card__actions">
+              <button type="button" data-whatsapp-id="servicioResidencial" aria-label="Consultar Construcción Residencial por WhatsApp" title="Consultar por WhatsApp" class="servicio-card__whatsapp">
+                <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+              </button>
+              <a href="#cotizar" data-select-service="Construcción Residencial" class="servicio-card__cta">
+                <span>Cotizar</span>
+                <span class="material-symbols-outlined btn-icon" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </footer>
+        </div>
+      </article>
+
+      <!-- 2. Construcción Comercial -->
+      <article id="comercial" class="servicio-card">
+        <div class="servicio-card__media">
+          <Image src={imgSedeCorporativa} alt="Edificio comercial y corporativo de acero y cristal" width={720} height={405} format="webp" loading="lazy" class="servicio-card__img" />
+        </div>
+        <div class="servicio-card__body">
+          <div class="servicio-card__top">
+            <div class="servicio-card__meta">
+              <span class="section-eyebrow">Corporativo</span>
+              <span class="material-symbols-outlined servicio-card__icon" aria-hidden="true">apartment</span>
+            </div>
+            <h2 class="servicio-card__title">Construcción Comercial</h2>
+            <p class="servicio-card__desc">
+              Sedes corporativas, centros empresariales y plazas comerciales diseñadas bajo estándares LEED y sistemas inteligentes de climatización.
+            </p>
+          </div>
+          <footer class="servicio-card__footer">
+            <span class="servicio-card__tag">Certificación LEED</span>
+            <div class="servicio-card__actions">
+              <button type="button" data-whatsapp-id="servicioComercial" aria-label="Consultar Construcción Comercial por WhatsApp" title="Consultar por WhatsApp" class="servicio-card__whatsapp">
+                <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+              </button>
+              <a href="#cotizar" data-select-service="Construcción Comercial" class="servicio-card__cta">
+                <span>Cotizar</span>
+                <span class="material-symbols-outlined btn-icon" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </footer>
+        </div>
+      </article>
+
+      <!-- 3. Construcción Industrial -->
+      <article id="industrial" class="servicio-card">
+        <div class="servicio-card__media">
+          <Image src={imgIndustrial} alt="Planta industrial moderna con estructura metálica" width={720} height={405} format="webp" loading="lazy" class="servicio-card__img" />
+        </div>
+        <div class="servicio-card__body">
+          <div class="servicio-card__top">
+            <div class="servicio-card__meta">
+              <span class="section-eyebrow">Logística</span>
+              <span class="material-symbols-outlined servicio-card__icon" aria-hidden="true">factory</span>
+            </div>
+            <h2 class="servicio-card__title">Construcción Industrial</h2>
+            <p class="servicio-card__desc">
+              Naves de manufactura, centros logísticos y parques industriales con losas de alta capacidad de carga, cubiertas metálicas y subestaciones.
+            </p>
+          </div>
+          <footer class="servicio-card__footer">
+            <span class="servicio-card__tag">Alta capacidad</span>
+            <div class="servicio-card__actions">
+              <button type="button" data-whatsapp-id="servicioIndustrial" aria-label="Consultar Construcción Industrial por WhatsApp" title="Consultar por WhatsApp" class="servicio-card__whatsapp">
+                <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+              </button>
+              <a href="#cotizar" data-select-service="Construcción Industrial" class="servicio-card__cta">
+                <span>Cotizar</span>
+                <span class="material-symbols-outlined btn-icon" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </footer>
+        </div>
+      </article>
+
+      <!-- 4. Obras Civiles e Infraestructura -->
+      <article id="infraestructura" class="servicio-card">
+        <div class="servicio-card__media">
+          <Image src={imgPuenteFluvial} alt="Puente atirantado e infraestructura vial iluminada" width={720} height={405} format="webp" loading="lazy" class="servicio-card__img" />
+        </div>
+        <div class="servicio-card__body">
+          <div class="servicio-card__top">
+            <div class="servicio-card__meta">
+              <span class="section-eyebrow">Obra Pública y Privada</span>
+              <span class="material-symbols-outlined servicio-card__icon" aria-hidden="true">engineering</span>
+            </div>
+            <h2 class="servicio-card__title">Obras Civiles e Infraestructura</h2>
+            <p class="servicio-card__desc">
+              Puentes vehiculares, vialidades urbanas, cimentaciones profundas, obras hidráulicas y urbanización integral de gran escala.
+            </p>
+          </div>
+          <footer class="servicio-card__footer">
+            <span class="servicio-card__tag">Gran escala</span>
+            <div class="servicio-card__actions">
+              <button type="button" data-whatsapp-id="servicioInfraestructura" aria-label="Consultar Obras Civiles e Infraestructura por WhatsApp" title="Consultar por WhatsApp" class="servicio-card__whatsapp">
+                <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+              </button>
+              <a href="#cotizar" data-select-service="Obras Civiles e Infraestructura" class="servicio-card__cta">
+                <span>Cotizar</span>
+                <span class="material-symbols-outlined btn-icon" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </footer>
+        </div>
+      </article>
+
+      <!-- 5. Diseño Arquitectónico y Planificación -->
+      <article id="arquitectonico" class="servicio-card">
+        <div class="servicio-card__media">
+          <Image src={imgEdificioCristal} alt="Arquitectura contemporánea en cristal y acero" width={720} height={405} format="webp" loading="lazy" class="servicio-card__img" />
+        </div>
+        <div class="servicio-card__body">
+          <div class="servicio-card__top">
+            <div class="servicio-card__meta">
+              <span class="section-eyebrow">Ingeniería BIM</span>
+              <span class="material-symbols-outlined servicio-card__icon" aria-hidden="true">architecture</span>
+            </div>
+            <h2 class="servicio-card__title">Diseño Arquitectónico y Planificación</h2>
+            <p class="servicio-card__desc">
+              Proyectos ejecutivos, cálculo estructural, modelado BIM 5D, presupuestación paramétrica y gestión integral de permisos normativos.
+            </p>
+          </div>
+          <footer class="servicio-card__footer">
+            <span class="servicio-card__tag">Metodología BIM</span>
+            <div class="servicio-card__actions">
+              <button type="button" data-whatsapp-id="servicioArquitectonico" aria-label="Consultar Diseño Arquitectónico y Planificación por WhatsApp" title="Consultar por WhatsApp" class="servicio-card__whatsapp">
+                <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+              </button>
+              <a href="#cotizar" data-select-service="Diseño Arquitectónico y Planificación" class="servicio-card__cta">
+                <span>Cotizar</span>
+                <span class="material-symbols-outlined btn-icon" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </footer>
+        </div>
+      </article>
+
+      <!-- 6. Remodelaciones y Mantenimiento -->
+      <article id="remodelaciones" class="servicio-card">
+        <div class="servicio-card__media">
+          <Image src={imgCentroEmpresarial} alt="Centro empresarial modernizado con fachada de cristal" width={720} height={405} format="webp" loading="lazy" class="servicio-card__img" />
+        </div>
+        <div class="servicio-card__body">
+          <div class="servicio-card__top">
+            <div class="servicio-card__meta">
+              <span class="section-eyebrow">Reconversión</span>
+              <span class="material-symbols-outlined servicio-card__icon" aria-hidden="true">build_circle</span>
+            </div>
+            <h2 class="servicio-card__title">Remodelaciones y Mantenimiento</h2>
+            <p class="servicio-card__desc">
+              Reforzamiento estructural, adecuación de oficinas corporativas, modernización de fachadas y planes de mantenimiento preventivo industrial.
+            </p>
+          </div>
+          <footer class="servicio-card__footer">
+            <span class="servicio-card__tag">Continuidad operativa</span>
+            <div class="servicio-card__actions">
+              <button type="button" data-whatsapp-id="servicioRemodelaciones" aria-label="Consultar Remodelaciones y Mantenimiento por WhatsApp" title="Consultar por WhatsApp" class="servicio-card__whatsapp">
+                <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+              </button>
+              <a href="#cotizar" data-select-service="Remodelaciones y Mantenimiento" class="servicio-card__cta">
+                <span>Cotizar</span>
+                <span class="material-symbols-outlined btn-icon" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </footer>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECCIÓN PARA SOLICITAR COTIZACIONES -->
+  <section id="cotizar" class="servicios-cotizar">
+    <div class="site-container servicios-cotizar__grid">
+      <div class="servicios-cotizar__info">
+        <span class="section-eyebrow">Cotización Técnica</span>
+        <h2 class="servicios-cotizar__title">Solicita una Evaluación para tu Próxima Obra</h2>
+        <p class="servicios-cotizar__desc">
+          Comparte los requerimientos de tu proyecto y nuestro equipo de ingeniería preparará una propuesta técnica, cronograma preliminar y estimación presupuestal.
+        </p>
+
+        <div class="servicios-cotizar__benefits">
+          <div class="servicios-cotizar__benefit">
+            <span class="material-symbols-outlined servicios-cotizar__benefit-icon" aria-hidden="true">schedule</span>
+            <span>Respuesta inicial en menos de 24 horas hábiles</span>
+          </div>
+          <div class="servicios-cotizar__benefit">
+            <span class="material-symbols-outlined servicios-cotizar__benefit-icon" aria-hidden="true">verified</span>
+            <span>Visita técnica y factibilidad estructural incluida</span>
+          </div>
+          <div class="servicios-cotizar__whatsapp-wrap">
+            <button type="button" data-whatsapp-id="cotizacionDirecta" class="btn-secondary">
+              <span class="material-symbols-outlined btn-icon" aria-hidden="true">chat</span>
+              <span>Cotizar por WhatsApp</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="servicios-cotizar__form-card">
+        <form id="quote-form" class="quote-form" novalidate>
+          <div class="quote-form__field">
+            <label for="quote-name" class="quote-form__label">Nombre completo</label>
+            <input id="quote-name" name="nombre" type="text" required autocomplete="name" placeholder="Ej. Alejandro Navarro" class="quote-form__control" />
+          </div>
+
+          <div class="quote-form__field">
+            <label for="quote-company" class="quote-form__label">Empresa o Institución</label>
+            <input id="quote-company" name="empresa" type="text" autocomplete="organization" placeholder="Ej. Grupo Inmobiliario Delta" class="quote-form__control" />
+          </div>
+
+          <div class="quote-form__field">
+            <label for="quote-email" class="quote-form__label">Correo corporativo</label>
+            <div class="quote-form__input-wrap">
+              <span class="material-symbols-outlined quote-form__input-icon" aria-hidden="true">mail</span>
+              <input id="quote-email" name="correo" type="email" required autocomplete="email" placeholder="proyectos@empresa.mx" class="quote-form__control quote-form__control--with-icon" />
+            </div>
+          </div>
+
+          <div class="quote-form__field">
+            <label for="quote-service" class="quote-form__label">Tipo de servicio</label>
+            <select id="quote-service" name="servicio" class="quote-form__control">
+              <option value="Construcción Residencial">Construcción Residencial</option>
+              <option value="Construcción Comercial">Construcción Comercial</option>
+              <option value="Construcción Industrial">Construcción Industrial</option>
+              <option value="Obras Civiles e Infraestructura">Obras Civiles e Infraestructura</option>
+              <option value="Diseño Arquitectónico y Planificación">Diseño Arquitectónico y Planificación</option>
+              <option value="Remodelaciones y Mantenimiento">Remodelaciones y Mantenimiento</option>
+            </select>
+          </div>
+
+          <div class="quote-form__field quote-form__field--full">
+            <label for="quote-description" class="quote-form__label">Descripción y ubicación estimada del proyecto</label>
+            <textarea id="quote-description" name="descripcion" rows="3" required placeholder="Indica superficie aproximada (m²), ciudad y fecha estimada de inicio..." class="quote-form__control"></textarea>
+          </div>
+
+          <div class="quote-form__submit-row">
+            <button type="submit" class="btn-primary">
+              <span>Enviar Solicitud de Cotización</span>
+              <span class="material-symbols-outlined btn-icon" aria-hidden="true">send</span>
+            </button>
+            <span id="quote-feedback" role="status" aria-live="polite" class="quote-form__feedback" hidden>
+              Solicitud registrada. Un ingeniero especialista te contactará pronto.
+            </span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  import { inicializarModuloServicios } from './servicios';
+  inicializarModuloServicios();
+</script>

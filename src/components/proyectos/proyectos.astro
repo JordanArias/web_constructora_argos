@@ -1,0 +1,229 @@
+---
+/**
+ * Módulo de la página de Proyectos.
+ * Muestra el portafolio de obras con filtrado interactivo por categoría.
+ */
+import { Image } from 'astro:assets';
+import './proyectos.css';
+
+import imgTorreHorizonte from '../../assets/images/obras/torre-horizonte.jpg';
+import imgSedeCorporativa from '../../assets/images/obras/sede-corporativa.jpg';
+import imgPuenteFluvial from '../../assets/images/obras/puente-fluvial.jpg';
+import imgElMirador from '../../assets/images/obras/residencial-el-mirador.jpg';
+import imgParquePacifico from '../../assets/images/obras/parque-industrial-pacifico.jpg';
+import imgCentroEmpresarial from '../../assets/images/obras/centro-empresarial.jpg';
+---
+
+<div id="modulo-proyectos">
+  <!-- HERO VISUAL ARQUITECTÓNICO -->
+  <section class="proyectos-hero">
+    <div class="proyectos-hero__media">
+      <Image src={imgTorreHorizonte} alt="Torre Horizonte iluminada al anochecer" width={1600} height={900} format="webp" loading="eager" fetchpriority="high" class="proyectos-hero__img" />
+      <div class="proyectos-hero__scrim" aria-hidden="true"></div>
+    </div>
+    <div class="site-container proyectos-hero__content">
+      <div class="proyectos-hero__box">
+        <span class="section-eyebrow">Portafolio de Obras</span>
+        <h1 class="proyectos-hero__title">Proyectos que Definen el Horizonte Urbano</h1>
+        <p class="proyectos-hero__desc">
+          Cada obra refleja nuestro estándar de precisión estructural, diseño arquitectónico contemporáneo y cumplimiento riguroso de plazos.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTROS Y GALERÍA DE PROYECTOS -->
+  <section aria-label="Galería de proyectos" class="site-container proyectos-galeria">
+    <div class="proyectos-filtros">
+      <div class="proyectos-filtros__lista" role="tablist" aria-label="Filtrar proyectos por categoría">
+        <button type="button" role="tab" aria-selected="true" data-filter="todos" class="proyectos-filtros__btn proyectos-filtros__btn--active">Todos</button>
+        <button type="button" role="tab" aria-selected="false" data-filter="residencial" class="proyectos-filtros__btn">Residencial</button>
+        <button type="button" role="tab" aria-selected="false" data-filter="comercial" class="proyectos-filtros__btn">Comercial</button>
+        <button type="button" role="tab" aria-selected="false" data-filter="industrial" class="proyectos-filtros__btn">Industrial</button>
+        <button type="button" role="tab" aria-selected="false" data-filter="infraestructura" class="proyectos-filtros__btn">Infraestructura</button>
+      </div>
+      <span id="project-count" aria-live="polite" class="proyectos-filtros__contador">Mostrando 6 proyectos</span>
+    </div>
+
+    <div id="projects-grid" class="proyectos-grid">
+      <!-- Proyecto 1: Comercial -->
+      <article data-category="comercial" class="proyecto-card">
+        <div class="proyecto-card__media">
+          <Image src={imgTorreHorizonte} alt="Torre Horizonte en Ciudad de México" width={720} height={405} format="webp" loading="lazy" class="proyecto-card__img" />
+          <span class="proyecto-card__badge">Comercial</span>
+        </div>
+        <div class="proyecto-card__body">
+          <div class="proyecto-card__info">
+            <div class="proyecto-card__head">
+              <h2 class="proyecto-card__title">Torre Horizonte</h2>
+              <span class="proyecto-card__metric">42,000 m²</span>
+            </div>
+            <div class="proyecto-card__location">
+              <span class="material-symbols-outlined proyecto-card__location-icon" aria-hidden="true">location_on</span>
+              <span>Ciudad de México</span>
+            </div>
+            <p class="proyecto-card__desc">
+              Rascacielos corporativo de 34 niveles con fachada de doble acristalamiento térmico, núcleo sísmico mixto y certificación LEED Oro.
+            </p>
+          </div>
+          <footer class="proyecto-card__footer">
+            <button type="button" data-whatsapp-id="proyectoTorreHorizonte" class="proyecto-card__whatsapp">
+              <span class="material-symbols-outlined btn-icon" aria-hidden="true">chat</span>
+              <span>Consultar obra</span>
+            </button>
+          </footer>
+        </div>
+      </article>
+
+      <!-- Proyecto 2: Comercial -->
+      <article data-category="comercial" class="proyecto-card">
+        <div class="proyecto-card__media">
+          <Image src={imgSedeCorporativa} alt="Sede Corporativa Argos en Monterrey" width={720} height={405} format="webp" loading="lazy" class="proyecto-card__img" />
+          <span class="proyecto-card__badge">Comercial</span>
+        </div>
+        <div class="proyecto-card__body">
+          <div class="proyecto-card__info">
+            <div class="proyecto-card__head">
+              <h2 class="proyecto-card__title">Sede Corporativa Valle</h2>
+              <span class="proyecto-card__metric">18,500 m²</span>
+            </div>
+            <div class="proyecto-card__location">
+              <span class="material-symbols-outlined proyecto-card__location-icon" aria-hidden="true">location_on</span>
+              <span>Monterrey, N.L.</span>
+            </div>
+            <p class="proyecto-card__desc">
+              Complejo de oficinas de estructura metálica aparente con espejos de agua, plantas libres de 1,800 m² y automatización integral.
+            </p>
+          </div>
+          <footer class="proyecto-card__footer">
+            <button type="button" data-whatsapp-id="proyectoSedeValle" class="proyecto-card__whatsapp">
+              <span class="material-symbols-outlined btn-icon" aria-hidden="true">chat</span>
+              <span>Consultar obra</span>
+            </button>
+          </footer>
+        </div>
+      </article>
+
+      <!-- Proyecto 3: Infraestructura -->
+      <article data-category="infraestructura" class="proyecto-card">
+        <div class="proyecto-card__media">
+          <Image src={imgPuenteFluvial} alt="Puente Fluvial del Norte en Guadalajara" width={720} height={405} format="webp" loading="lazy" class="proyecto-card__img" />
+          <span class="proyecto-card__badge">Infraestructura</span>
+        </div>
+        <div class="proyecto-card__body">
+          <div class="proyecto-card__info">
+            <div class="proyecto-card__head">
+              <h2 class="proyecto-card__title">Puente Fluvial del Norte</h2>
+              <span class="proyecto-card__metric">640 m</span>
+            </div>
+            <div class="proyecto-card__location">
+              <span class="material-symbols-outlined proyecto-card__location-icon" aria-hidden="true">location_on</span>
+              <span>Guadalajara, Jal.</span>
+            </div>
+            <p class="proyecto-card__desc">
+              Puente atirantado de cuatro carriles con cimentación profunda en pilotes de concreto armado e iluminación arquitectónica LED.
+            </p>
+          </div>
+          <footer class="proyecto-card__footer">
+            <button type="button" data-whatsapp-id="proyectoPuenteNorte" class="proyecto-card__whatsapp">
+              <span class="material-symbols-outlined btn-icon" aria-hidden="true">chat</span>
+              <span>Consultar obra</span>
+            </button>
+          </footer>
+        </div>
+      </article>
+
+      <!-- Proyecto 4: Residencial -->
+      <article data-category="residencial" class="proyecto-card">
+        <div class="proyecto-card__media">
+          <Image src={imgElMirador} alt="Residencial El Mirador en Querétaro" width={720} height={405} format="webp" loading="lazy" class="proyecto-card__img" />
+          <span class="proyecto-card__badge">Residencial</span>
+        </div>
+        <div class="proyecto-card__body">
+          <div class="proyecto-card__info">
+            <div class="proyecto-card__head">
+              <h2 class="proyecto-card__title">Residencial El Mirador</h2>
+              <span class="proyecto-card__metric">26,400 m²</span>
+            </div>
+            <div class="proyecto-card__location">
+              <span class="material-symbols-outlined proyecto-card__location-icon" aria-hidden="true">location_on</span>
+              <span>Querétaro, Qro.</span>
+            </div>
+            <p class="proyecto-card__desc">
+              Desarrollo habitacional vertical de 140 departamentos con terrazas panorámicas, amenidades privadas y sistema de captación pluvial.
+            </p>
+          </div>
+          <footer class="proyecto-card__footer">
+            <button type="button" data-whatsapp-id="proyectoElMirador" class="proyecto-card__whatsapp">
+              <span class="material-symbols-outlined btn-icon" aria-hidden="true">chat</span>
+              <span>Consultar obra</span>
+            </button>
+          </footer>
+        </div>
+      </article>
+
+      <!-- Proyecto 5: Industrial -->
+      <article data-category="industrial" class="proyecto-card">
+        <div class="proyecto-card__media">
+          <Image src={imgParquePacifico} alt="Parque Industrial Pacífico en Tijuana" width={720} height={405} format="webp" loading="lazy" class="proyecto-card__img" />
+          <span class="proyecto-card__badge">Industrial</span>
+        </div>
+        <div class="proyecto-card__body">
+          <div class="proyecto-card__info">
+            <div class="proyecto-card__head">
+              <h2 class="proyecto-card__title">Parque Industrial Pacífico</h2>
+              <span class="proyecto-card__metric">55,000 m²</span>
+            </div>
+            <div class="proyecto-card__location">
+              <span class="material-symbols-outlined proyecto-card__location-icon" aria-hidden="true">location_on</span>
+              <span>Tijuana, B.C.</span>
+            </div>
+            <p class="proyecto-card__desc">
+              Complejo logístico de naves clase A con cubiertas fotovoltaicas, andenes automatizados y vialidades de concreto hidráulico.
+            </p>
+          </div>
+          <footer class="proyecto-card__footer">
+            <button type="button" data-whatsapp-id="proyectoParquePacifico" class="proyecto-card__whatsapp">
+              <span class="material-symbols-outlined btn-icon" aria-hidden="true">chat</span>
+              <span>Consultar obra</span>
+            </button>
+          </footer>
+        </div>
+      </article>
+
+      <!-- Proyecto 6: Comercial -->
+      <article data-category="comercial" class="proyecto-card">
+        <div class="proyecto-card__media">
+          <Image src={imgCentroEmpresarial} alt="Centro Empresarial Reforma en Puebla" width={720} height={405} format="webp" loading="lazy" class="proyecto-card__img" />
+          <span class="proyecto-card__badge">Comercial</span>
+        </div>
+        <div class="proyecto-card__body">
+          <div class="proyecto-card__info">
+            <div class="proyecto-card__head">
+              <h2 class="proyecto-card__title">Centro Empresarial Reforma</h2>
+              <span class="proyecto-card__metric">21,200 m²</span>
+            </div>
+            <div class="proyecto-card__location">
+              <span class="material-symbols-outlined proyecto-card__location-icon" aria-hidden="true">location_on</span>
+              <span>Puebla, Pue.</span>
+            </div>
+            <p class="proyecto-card__desc">
+              Edificio corporativo con voladizos de acero estructural, auditorio multifuncional y fachada ventilada de alta eficiencia.
+            </p>
+          </div>
+          <footer class="proyecto-card__footer">
+            <button type="button" data-whatsapp-id="proyectoCentroReforma" class="proyecto-card__whatsapp">
+              <span class="material-symbols-outlined btn-icon" aria-hidden="true">chat</span>
+              <span>Consultar obra</span>
+            </button>
+          </footer>
+        </div>
+      </article>
+    </div>
+  </section>
+</div>
+
+<script>
+  import { inicializarModuloProyectos } from './proyectos';
+  inicializarModuloProyectos();
+</script>

@@ -1,0 +1,190 @@
+/* ==========================================
+   1. ESTRUCTURA PRINCIPAL DEL FOOTER
+========================================== */
+.site-footer {
+  background-color: var(--color-surface-dim);
+  border-top: 1px solid var(--color-outline-variant);
+}
+
+.site-footer__grid {
+  padding-block: 48px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+/* ==========================================
+   2. COLUMNA DE MARCA
+========================================== */
+.site-footer__brand-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.site-footer__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.site-footer__logo {
+  width: 32px;
+  height: 32px;
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.site-footer__brand-name {
+  font-family: var(--font-display);
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-on-surface);
+}
+
+.site-footer__description {
+  font-size: 13px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  color: var(--color-on-surface-variant);
+  max-width: 384px;
+}
+
+/* ==========================================
+   3. COLUMNAS DE NAVEGACIÓN Y CONTACTO
+========================================== */
+.site-footer__nav-col,
+.site-footer__contact-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.site-footer__heading {
+  margin-bottom: 4px;
+}
+
+.site-footer__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.site-footer__link {
+  font-size: 13px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  color: var(--color-on-surface-variant);
+  width: fit-content;
+  transition: color var(--transition-state);
+}
+
+.site-footer__link:hover {
+  color: var(--color-on-surface);
+}
+
+.site-footer__address {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--color-on-surface-variant);
+}
+
+.site-footer__phone {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0.25px;
+  font-weight: 500;
+  color: var(--color-on-surface);
+}
+
+.site-footer__email {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--color-primary);
+  width: fit-content;
+  transition: color var(--transition-state);
+}
+
+.site-footer__email:hover {
+  color: var(--color-primary-hover);
+}
+
+.site-footer__whatsapp-btn {
+  margin-top: 6px;
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--radius-default);
+  background-color: var(--color-surface-container);
+  border: 1px solid var(--color-outline);
+  color: var(--color-on-surface);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  transition: background-color var(--transition-state), border-color var(--transition-state), color var(--transition-state);
+}
+
+.site-footer__whatsapp-btn:hover {
+  background-color: var(--color-surface-container-high);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.site-footer__whatsapp-icon {
+  font-size: 16px;
+  color: var(--color-primary);
+}
+
+/* ==========================================
+   4. BARRA INFERIOR DE DERECHOS
+========================================== */
+.site-footer__bottom {
+  border-top: 1px solid var(--color-outline-variant);
+  padding-block: 16px;
+}
+
+.site-footer__bottom-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--color-on-surface-variant);
+  text-align: center;
+}
+
+/* ==========================================
+   5. RESPONSIVE (MOBILE FIRST)
+========================================== */
+@media (min-width: 640px) {
+  .site-footer__bottom-inner {
+    flex-direction: row;
+    text-align: left;
+  }
+}
+
+@media (min-width: 768px) {
+  .site-footer__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .site-footer__brand-col {
+    grid-column: span 5;
+  }
+
+  .site-footer__nav-col {
+    grid-column: span 3;
+  }
+
+  .site-footer__contact-col {
+    grid-column: span 4;
+  }
+}

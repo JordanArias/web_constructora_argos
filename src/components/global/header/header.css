@@ -1,0 +1,186 @@
+/* ==========================================
+   1. BARRA PRINCIPAL DEL ENCABEZADO
+========================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: rgba(7, 20, 38, 0.95);
+  border-bottom: 1px solid var(--color-outline-variant);
+  backdrop-filter: blur(8px);
+}
+
+.site-header__inner {
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+/* ==========================================
+   2. MARCA Y LOGOTIPO
+========================================== */
+.site-header__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.site-header__logo {
+  width: 36px;
+  height: 36px;
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.site-header__brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.site-header__brand-name {
+  font-family: var(--font-display);
+  font-size: 18px;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-on-surface);
+}
+
+.site-header__brand-tagline {
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--color-on-surface-variant);
+}
+
+/* ==========================================
+   3. NAVEGACIÓN DE ESCRITORIO
+========================================== */
+.site-header__nav {
+  display: none;
+  align-items: center;
+  gap: 32px;
+}
+
+.site-header__link {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.25px;
+  font-weight: 600;
+  color: var(--color-on-surface-variant);
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: color var(--transition-state), border-color var(--transition-state);
+}
+
+.site-header__link:hover {
+  color: var(--color-on-surface);
+}
+
+.site-header__link--active {
+  color: var(--color-on-surface);
+  border-bottom-color: var(--color-primary);
+}
+
+/* ==========================================
+   4. ACCIONES Y BOTÓN MÓVIL
+========================================== */
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.site-header__cta {
+  display: none;
+}
+
+.site-header__menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-default);
+  background-color: var(--color-surface-container);
+  border: 1px solid var(--color-outline);
+  color: var(--color-on-surface);
+  font-size: 24px;
+  transition: color var(--transition-state), background-color var(--transition-state);
+}
+
+.site-header__menu-btn:hover {
+  color: var(--color-primary);
+  background-color: var(--color-surface-container-high);
+}
+
+/* ==========================================
+   5. MENÚ DESPLEGABLE MÓVIL
+========================================== */
+.site-header__mobile-menu {
+  background-color: var(--color-surface-container-low);
+  border-top: 1px solid var(--color-outline-variant);
+  padding: 16px 24px;
+}
+
+.site-header__mobile-menu[hidden] {
+  display: none;
+}
+
+.site-header__mobile-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.site-header__mobile-link {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.25px;
+  font-weight: 600;
+  color: var(--color-on-surface-variant);
+  padding-block: 4px;
+  transition: color var(--transition-state);
+}
+
+.site-header__mobile-link:hover {
+  color: var(--color-on-surface);
+}
+
+.site-header__mobile-link--active {
+  color: var(--color-primary);
+}
+
+.site-header__mobile-cta {
+  margin-top: 8px;
+  width: 100%;
+}
+
+/* ==========================================
+   6. RESPONSIVE (MOBILE FIRST)
+========================================== */
+@media (min-width: 640px) {
+  .site-header__cta {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 768px) {
+  .site-header__nav {
+    display: flex;
+  }
+
+  .site-header__menu-btn,
+  .site-header__mobile-menu {
+    display: none;
+  }
+}
