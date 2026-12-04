@@ -15,7 +15,11 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 12px;
+}
+
+.site-container.site-header__inner {
+  padding-inline: var(--space-md);
 }
 
 /* ==========================================
@@ -24,13 +28,14 @@
 .site-header__brand {
   display: flex;
   align-items: center;
-  gap: 12px;
-  flex-shrink: 0;
+  gap: 8px;
+  min-width: 0;
+  flex: 0 1 auto;
 }
 
 .site-header__logo {
-  width: 36px;
-  height: 36px;
+  width: 26px;
+  height: 26px;
   color: var(--color-primary);
   flex-shrink: 0;
 }
@@ -38,13 +43,14 @@
 .site-header__brand-text {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .site-header__brand-name {
   font-family: var(--font-display);
-  font-size: 18px;
+  font-size: 14px;
   line-height: 1;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   font-weight: 700;
   text-transform: uppercase;
   color: var(--color-on-surface);
@@ -52,9 +58,9 @@
 
 .site-header__brand-tagline {
   font-family: var(--font-body);
-  font-size: 12px;
-  line-height: 16px;
-  letter-spacing: 0.1em;
+  font-size: 9px;
+  line-height: 12px;
+  letter-spacing: 0.04em;
   font-weight: 600;
   text-transform: uppercase;
   color: var(--color-on-surface-variant);
@@ -97,6 +103,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-shrink: 0;
 }
 
 .site-header__cta {
@@ -107,13 +114,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
   border-radius: var(--radius-default);
   background-color: var(--color-surface-container);
   border: 1px solid var(--color-outline);
   color: var(--color-on-surface);
-  font-size: 24px;
+  font-size: 22px;
   transition: color var(--transition-state), background-color var(--transition-state);
 }
 
@@ -128,7 +136,7 @@
 .site-header__mobile-menu {
   background-color: var(--color-surface-container-low);
   border-top: 1px solid var(--color-outline-variant);
-  padding: 16px 24px;
+  padding: 16px;
 }
 
 .site-header__mobile-menu[hidden] {
@@ -168,6 +176,68 @@
 /* ==========================================
    6. RESPONSIVE (MOBILE FIRST)
 ========================================== */
+@media (min-width: 360px) {
+  .site-header__brand {
+    gap: 10px;
+  }
+
+  .site-header__logo {
+    width: 32px;
+    height: 32px;
+  }
+
+  .site-header__brand-name {
+    font-size: 16px;
+  }
+
+  .site-header__brand-tagline {
+    font-size: 10.5px;
+    line-height: 14px;
+    letter-spacing: 0.07em;
+  }
+
+  .site-header__menu-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 24px;
+  }
+}
+
+@media (min-width: 440px) {
+  .site-header__inner {
+    gap: 24px;
+  }
+
+  .site-container.site-header__inner {
+    padding-inline: var(--space-lg);
+  }
+
+  .site-header__brand {
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .site-header__logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  .site-header__brand-name {
+    font-size: 18px;
+    letter-spacing: 0.05em;
+  }
+
+  .site-header__brand-tagline {
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.1em;
+  }
+
+  .site-header__mobile-menu {
+    padding: 16px 24px;
+  }
+}
+
 @media (min-width: 640px) {
   .site-header__cta {
     display: inline-flex;
