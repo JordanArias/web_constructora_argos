@@ -3,43 +3,83 @@
  * Pie de página corporativo compartido en todas las páginas.
  * Incluye enlace de contacto por WhatsApp gestionado independientemente desde footer.ts.
  */
-import { Image } from 'astro:assets';
-import './footer.css';
-import logoBizflow from '../../../assets/images/logo_bizflow.png';
+import { Image } from "astro:assets";
+import "./footer.css";
+import logoBizflow from "../../../assets/images/logo_bizflow.png";
 ---
 
 <footer class="site-footer">
   <div class="site-container site-footer__grid">
     <div class="site-footer__brand-col">
       <div class="site-footer__brand">
-        <svg class="site-footer__logo" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-          <path d="M20 3L35 11.5V28.5L20 37L5 28.5V11.5L20 3Z" stroke="currentColor" stroke-width="2.5" />
-          <path d="M13 26L20 12L27 26M15.5 21.5H24.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        <svg
+          class="site-footer__logo"
+          viewBox="0 0 40 40"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M20 3L35 11.5V28.5L20 37L5 28.5V11.5L20 3Z"
+            stroke="currentColor"
+            stroke-width="2.5"
+          />
+          <path
+            d="M13 26L20 12L27 26M15.5 21.5H24.5"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
         </svg>
         <span class="site-footer__brand-name">Argos Ingeniería</span>
       </div>
       <p class="site-footer__description">
-        Constructora e ingeniería civil especializada en edificaciones corporativas, desarrollos residenciales, parques industriales e infraestructura estratégica.
+        Constructora e ingeniería civil especializada en edificaciones
+        corporativas, desarrollos residenciales, parques industriales e
+        infraestructura estratégica.
       </p>
     </div>
 
     <div class="site-footer__nav-col">
       <span class="section-eyebrow site-footer__heading">Navegación</span>
       <nav aria-label="Navegación del pie de página" class="site-footer__nav">
-        <a href="/" class="site-footer__link">Inicio</a>
-        <a href="/servicios" class="site-footer__link">Servicios</a>
-        <a href="/proyectos" class="site-footer__link">Proyectos</a>
-        <a href="/nosotros" class="site-footer__link">Nosotros</a>
+        <a href="/" class="site-footer__link">
+          Inicio
+        </a>
+        <a href="/servicios" class="site-footer__link">
+          Servicios
+        </a>
+        <a href="/proyectos" class="site-footer__link">
+          Proyectos
+        </a>
+        <a href="/nosotros" class="site-footer__link">
+          Nosotros
+        </a>
       </nav>
     </div>
 
     <div class="site-footer__contact-col">
-      <span class="section-eyebrow site-footer__heading">Contacto Corporativo</span>
-      <p class="site-footer__address">Av. Paseo de la Reforma 480, Piso 18, Ciudad de México</p>
+      <span class="section-eyebrow site-footer__heading">
+        Contacto Corporativo
+      </span>
+      <p class="site-footer__address">
+        Av. Paseo de la Reforma 480, Piso 18, Ciudad de México
+      </p>
       <p class="site-footer__phone">+52 55 4120 8900</p>
-      <a href="mailto:contacto@argosingenieria.mx" class="site-footer__email">contacto@argosingenieria.mx</a>
-      <button type="button" data-whatsapp-id="contactoFooter" class="site-footer__whatsapp-btn">
-        <span class="material-symbols-outlined site-footer__whatsapp-icon" aria-hidden="true">chat</span>
+      <a href="mailto:contacto@argosingenieria.mx" class="site-footer__email">
+        contacto@argosingenieria.mx
+      </a>
+      <button
+        type="button"
+        data-whatsapp-id="contactoFooter"
+        class="site-footer__whatsapp-btn"
+      >
+        <span
+          class="material-symbols-outlined site-footer__whatsapp-icon"
+          aria-hidden="true"
+        >
+          chat
+        </span>
         <span>Atención por WhatsApp</span>
       </button>
     </div>
@@ -47,7 +87,10 @@ import logoBizflow from '../../../assets/images/logo_bizflow.png';
 
   <div class="site-footer__bottom">
     <div class="site-container site-footer__bottom-inner">
-      <span>© 2026 Argos Ingeniería y Construcción S.A. de C.V. Todos los derechos reservados.</span>
+      <span>
+        © 2026 Argos Ingeniería y Construcción S.A. de C.V. Todos los derechos
+        reservados.
+      </span>
       <span>ISO 9001 · BIM Nivel 3</span>
     </div>
   </div>
@@ -64,7 +107,7 @@ import logoBizflow from '../../../assets/images/logo_bizflow.png';
         class="site-footer__bizflow-logo"
       />
       <p class="site-footer__bizflow-text">
-        ¿Quieres una web como esta?{' '}
+        ¿Quieres una web como esta?{" "}
         <a
           href="https://wa.me/59157936336?text=Hola%20BizFlow%2C%20vi%20el%20sitio%20web%20de%20constructora%20e%20ingenier%C3%ADa%20y%20me%20gustar%C3%ADa%20cotizar%20su%20servicio%20de%20dise%C3%B1o%20y%20desarrollo%20de%20sitio%20web."
           data-whatsapp-id="contactoBizFlow"
@@ -80,6 +123,6 @@ import logoBizflow from '../../../assets/images/logo_bizflow.png';
 </footer>
 
 <script>
-  import { inicializarFooter } from './footer';
+  import { inicializarFooter } from "./footer";
   inicializarFooter();
 </script>
