@@ -18,11 +18,11 @@ const mensajesWhatsAppFooter: Record<string, string> = {
 // CONFIGURACIÓN DE WHATSAPP DE BIZFLOW
 // ==========================================
 
-const numeroWhatsAppBizFlow = '591XXXXXXXX';
+const numeroWhatsAppBizFlow = '59157936336';
 
 const mensajesWhatsAppBizFlow: Record<string, string> = {
   contactoBizFlow:
-    'Hola BizFlow, vi esta página web y me gustaría cotizar una web como esta.',
+    'Hola BizFlow, vi el sitio web de constructora e ingeniería y me gustaría cotizar su servicio de diseño y desarrollo de sitio web.',
 };
 
 function abrirWhatsAppFooter(identificador: string): void {
